@@ -5,7 +5,7 @@ return {
 		lazy = false,
 		priority = 1000,
 		opts = {
-			flavour = "macchiato",
+			flavour = "frappe",
 		},
 		transparent = false,
 	},
