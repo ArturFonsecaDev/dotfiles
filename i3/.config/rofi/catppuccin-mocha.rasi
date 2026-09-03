@@ -1,0 +1,89 @@
+* {
+    bg: #11111b;
+    bg-alt: #1e1e2e;
+    surface: #313244;
+    fg: #cdd6f4;
+    muted: #a6adc8;
+    accent: #89dceb;
+    urgent: #f38ba8;
+
+    background-color: transparent;
+    text-color: @fg;
+    border-color: @accent;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 42%;
+    border: 2px;
+    border-radius: 8px;
+    background-color: @bg;
+}
+
+mainbox {
+    padding: 18px;
+    spacing: 12px;
+    background-color: @bg;
+}
+
+inputbar {
+    padding: 12px;
+    border: 1px;
+    border-radius: 6px;
+    border-color: @surface;
+    background-color: @bg-alt;
+    children: [prompt, entry];
+}
+
+prompt {
+    padding: 0 10px 0 0;
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Search apps";
+    placeholder-color: @muted;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: true;
+    dynamic: true;
+    scrollbar: false;
+    spacing: 6px;
+}
+
+element {
+    padding: 9px 10px;
+    border-radius: 6px;
+    background-color: transparent;
+}
+
+element selected {
+    background-color: @accent;
+    text-color: @bg;
+}
+
+element-icon {
+    size: 24px;
+    margin: 0 10px 0 0;
+}
+
+element-text {
+    vertical-align: 0.5;
+}
+
+message {
+    padding: 10px;
+    border-radius: 6px;
+    background-color: @surface;
+}
+
+textbox {
+    text-color: @fg;
+}

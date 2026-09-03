@@ -3,7 +3,7 @@
 
 set $mod Mod4
 set $terminal kitty
-set $launcher rofi -show drun -show-icons
+set $launcher rofi -show drun
 set $browser google-chrome
 set $files nemo
 set $editor code
@@ -34,6 +34,7 @@ client.background       #11111b
 exec_always --no-startup-id xrandr --output DisplayPort-0 --primary --mode 1600x900 --pos 0x0 --rotate normal --output HDMI-A-0 --mode 1600x900 --pos 1600x0 --rotate normal
 exec_always --no-startup-id feh --bg-fill "$wallpaper"
 exec_always --no-startup-id setxkbmap -layout br,us -variant abnt2, -option grp:alt_shift_toggle
+exec_always --no-startup-id ~/.config/polybar/launch.sh
 
 # Autostart.
 exec --no-startup-id dex --autostart --environment i3
@@ -56,11 +57,10 @@ bindsym $mod+c exec --no-startup-id $editor
 bindsym $mod+Ctrl+l exec --no-startup-id i3lock --color=11111b
 
 # Multimidia e screenshots.
-set $refresh_i3status killall -SIGUSR1 i3status
-bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status
-bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status
-bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
-bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
 bindsym XF86MonBrightnessUp exec --no-startup-id sh -c 'command -v brightnessctl >/dev/null 2>&1 && brightnessctl set +10%'
 bindsym XF86MonBrightnessDown exec --no-startup-id sh -c 'command -v brightnessctl >/dev/null 2>&1 && brightnessctl set 10%-'
 bindsym XF86AudioPlay exec --no-startup-id sh -c 'command -v playerctl >/dev/null 2>&1 && playerctl play-pause'
@@ -176,19 +176,3 @@ mode "resize" {
 }
 
 bindsym $mod+r mode "resize"
-
-bar {
-    status_command i3status -c ~/.config/i3status/config
-    position bottom
-    tray_output primary
-    font pango:Lilex Nerd Font Mono, DejaVu Sans Mono 10
-    colors {
-        background #11111b
-        statusline #cdd6f4
-        separator  #45475a
-        focused_workspace  #89dceb #89dceb #11111b
-        active_workspace   #313244 #313244 #cdd6f4
-        inactive_workspace #11111b #11111b #a6adc8
-        urgent_workspace   #f38ba8 #f38ba8 #11111b
-    }
-}
