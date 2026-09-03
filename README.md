@@ -11,6 +11,7 @@ This repository is organized for [GNU Stow](https://www.gnu.org/software/stow/).
 | `kitty` | `~/.config/kitty` | Kitty terminal config, themes, tabs, windows, and portable shortcuts. |
 | `nvim` | `~/.config/nvim` | LazyVim-based Neovim config with Laravel tooling. |
 | `zsh` | `~/.zshrc` | Shell aliases, prompt, NVM, and terminal helpers. |
+| `i3` | `~/.config/i3`, `~/.config/i3status` | i3 window manager config with i3bar powered by i3status. |
 
 ## Install Stow
 
@@ -34,6 +35,7 @@ Run from this repository:
 stow kitty
 stow nvim
 stow zsh
+stow i3
 ```
 
 If a file already exists in `$HOME`, back it up before running `stow`.
