@@ -4,9 +4,10 @@ return {
 		name = "monokai",
 		lazy = false,
 		priority = 1000,
-		opts = {
-			pallete = "soda",
-		},
-		transparent = false,
+		opts = function()
+			return {
+				palette = require("monokai").soda,
+			}
+		end,
 	},
 }

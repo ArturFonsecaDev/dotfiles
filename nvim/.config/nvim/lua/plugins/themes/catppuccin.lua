@@ -2,11 +2,10 @@ return {
 	{
 		"catppuccin/nvim",
 		name = "catppuccin",
-		lazy = false,
-		priority = 1000,
+		lazy = true,
 		opts = {
 			flavour = "frappe",
+			transparent_background = false,
 		},
-		transparent = false,
 	},
 }
