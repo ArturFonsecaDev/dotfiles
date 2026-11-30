@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+
+if command -v i3lock-fancy >/dev/null 2>&1; then
+    exec i3lock-fancy
+fi
+
+exec i3lock --color=11111b
