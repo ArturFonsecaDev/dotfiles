@@ -71,3 +71,34 @@ Reload Kitty from inside Kitty:
 ```sh
 kill -SIGUSR1 "$KITTY_PID"
 ```
+
+
+## Polybar — Catppuccin Mocha
+
+A barra usa a paleta oficial de [Catppuccin para Polybar](https://github.com/catppuccin/polybar),
+vendorizada em `i3/.config/polybar/mocha.ini` na revisão `20054f39d3b77bd1afc765981a42c3467bf91204`.
+A licença MIT original está em `i3/.config/polybar/LICENSE.catppuccin`.
+O arquivo de cores é importado pelo `config.ini`; não exige dependências adicionais.
+A fonte é Lilex Nerd Font Mono, incluindo os ícones de disco, rede e áudio.
+
+As barras ficam na parte inferior, com 30 px (incluindo a borda), fundo opaco
+Mocha Mantle e destaque Sapphire para o workspace ativo.
+
+| Monitor | Esquerda | Centro | Direita |
+| --- | --- | --- | --- |
+| Principal | Workspaces e modo do i3 | Título de até 36 caracteres | Espaço livre, rede, volume, data/hora e bandeja |
+| Secundário | Workspaces e modo do i3 | Vazio | Data/hora |
+
+A rede mostra o SSID com até 18 caracteres, “Cabo” para conexão por rota
+ou “Sem rede” quando indisponível. O volume silenciado mostra “Mudo”.
+A data e a hora seguem `dd/mm HH:MM`. Os workspaces continuam clicáveis.
+A bandeja usa o módulo `internal/tray`, disponível a partir da Polybar 3.7.
+
+Depois de aplicar os links com `stow i3`, recarregue somente as barras:
+
+```sh
+~/.config/polybar/launch.sh
+```
+
+O script encerra as instâncias anteriores e abre uma barra por monitor conectado,
+com a bandeja apenas no principal. Não é necessário reiniciar o i3.
