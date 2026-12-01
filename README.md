@@ -10,7 +10,7 @@ This repository is organized for [GNU Stow](https://www.gnu.org/software/stow/).
 | --- | --- | --- |
 | `kitty` | `~/.config/kitty` | Kitty terminal config, themes, tabs, windows, and portable shortcuts. |
 | `nvim` | `~/.config/nvim` | LazyVim-based Neovim config with Laravel tooling. |
-| `zsh` | `~/.zshrc` | Shell aliases, prompt, NVM, and terminal helpers. |
+| `zsh` | `~/.zshrc`, `~/.starship.toml` | Shell aliases, prompt, NVM, and terminal helpers. |
 | `i3` | `~/.config/i3`, `~/.config/polybar`, `~/.config/rofi` | i3 window manager config with Polybar and a themed Rofi launcher. |
 
 ## Install Stow
@@ -32,10 +32,10 @@ brew install stow
 Run from this repository:
 
 ```sh
-stow kitty
-stow nvim
-stow zsh
-stow i3
+stow --target="$HOME" kitty
+stow --target="$HOME" nvim
+stow --target="$HOME" zsh
+stow --target="$HOME" i3
 ```
 
 If a file already exists in `$HOME`, back it up before running `stow`.
@@ -94,7 +94,7 @@ ou “Sem rede” quando indisponível. O volume silenciado mostra “Mudo”.
 A data e a hora seguem `dd/mm HH:MM`. Os workspaces continuam clicáveis.
 A bandeja usa o módulo `internal/tray`, disponível a partir da Polybar 3.7.
 
-Depois de aplicar os links com `stow i3`, recarregue somente as barras:
+Depois de aplicar os links com `stow --target="$HOME" i3`, recarregue somente as barras:
 
 ```sh
 ~/.config/polybar/launch.sh
