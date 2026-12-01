@@ -1,13 +1,4 @@
 # ─────────────────────────────────────────────
-# Powerlevel10k instant prompt
-# ─────────────────────────────────────────────
-
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-
-# ─────────────────────────────────────────────
 # Environment
 # ─────────────────────────────────────────────
 
@@ -66,7 +57,7 @@ export NVM_DIR="${XDG_CONFIG_HOME:-$HOME/.nvm}"
 
 export ZSH="$HOME/.oh-my-zsh"
 
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME=""
 
 plugins=(
     git
@@ -78,20 +69,21 @@ source "$ZSH/oh-my-zsh.sh"
 
 
 # ─────────────────────────────────────────────
-# Powerlevel10k
-# ─────────────────────────────────────────────
-
-typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
-
-[[ -f "$HOME/.p10k.zsh" ]] && source "$HOME/.p10k.zsh"
-
-
-# ─────────────────────────────────────────────
 # Plugins adicionais
 # ─────────────────────────────────────────────
 
 [[ -f "$HOME/.zsh-background-notify/bgnotify.plugin.zsh" ]] &&
     source "$HOME/.zsh-background-notify/bgnotify.plugin.zsh"
 
-[[ -f "$HOME/.terminal-error-sounds/zsh.sh" ]] &&
-    source "$HOME/.terminal-error-sounds/zsh.sh"
+#[[ -f "$HOME/.terminal-error-sounds/zsh.sh" ]] &&
+#    source "$HOME/.terminal-error-sounds/zsh.sh"
+
+
+# ─────────────────────────────────────────────
+# Starship
+# ─────────────────────────────────────────────
+
+if command -v starship >/dev/null 2>&1; then
+    export STARSHIP_CONFIG="$HOME/.starship.toml"
+    eval "$(starship init zsh)"
+fi
