@@ -40,6 +40,40 @@ stow --target="$HOME" i3
 
 If a file already exists in `$HOME`, back it up before running `stow`.
 
+## Neovim — Git
+
+Os atalhos gerais ficam em `nvim/.config/nvim/lua/config/keymaps.lua`.
+As configurações e os atalhos específicos de Git ficam em
+`nvim/.config/nvim/lua/plugins/git.lua`, aproveitando os padrões do LazyVim
+para preview e seleção de arquivos modificados. `<leader>` é a tecla Espaço;
+use os atalhos abaixo no modo normal.
+
+| Atalho | Ação |
+| --- | --- |
+| `<leader>gb` | Ligar/desligar o blame da linha atual (Gitsigns). |
+| `<leader>gd` | Abrir diffs lado a lado, com arquivos alterados e em stage (Diffview). |
+| `<leader>gq` | Fechar a visualização de diffs ou histórico. |
+| `<leader>gf` | Abrir o histórico do arquivo atual no Diffview. |
+| `<leader>gH` | Abrir o histórico do repositório no Diffview. |
+| `<leader>ghp` | Preview inline do trecho alterado (padrão do LazyVim/Gitsigns). |
+| `<leader>gs` | Listar arquivos modificados, incluindo os novos, no seletor do Snacks. |
+
+`<leader>gb` substitui a consulta de histórico da linha, `<leader>gd` substitui
+o seletor de diff e `<leader>gf` passa a usar o histórico do Diffview.
+O preview inline fecha ao mover o cursor, entrar em inserção ou sair do buffer.
+
+No Diffview, use `Tab` / `Shift+Tab` para próximo/anterior arquivo,
+`<leader>e` para focar a lista de arquivos e `<leader>b` para exibir/ocultar
+o painel. No painel, selecione uma entrada com `Enter`.
+
+Para resolver conflitos, inicie o merge/rebase pelo terminal e abra
+`<leader>gd`. Selecione um arquivo em conflito para ver a comparação de três
+vias e editar o resultado. Use `]x` / `[x` para próximo/anterior conflito,
+`<leader>co` para escolher OURS, `<leader>ct` para THEIRS e `<leader>ca` para
+manter ambas as versões. Confira os rótulos das versões: durante rebase,
+OURS corresponde à base sobre a qual os commits estão sendo reaplicados.
+Salve o resultado e faça `git add` e a continuação do merge/rebase pelo terminal.
+
 ## Kitty Shortcuts
 
 Tabs:
