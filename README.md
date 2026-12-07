@@ -35,6 +35,7 @@ Run from this repository:
 stow --target="$HOME" kitty
 stow --target="$HOME" nvim
 stow --target="$HOME" zsh
+ # Linux only:
 stow --target="$HOME" i3
 ```
 
@@ -136,3 +137,9 @@ Depois de aplicar os links com `stow --target="$HOME" i3`, recarregue somente as
 
 O script encerra as instâncias anteriores e abre uma barra por monitor conectado,
 com a bandeja apenas no principal. Não é necessário reiniciar o i3.
+
+## Shared macOS and Linux setup
+
+See [migration and project tool configuration](docs/migration.md) for platform shortcuts,
+Pint executable overrides, installation requirements and rollback instructions.
+The retired macOS tiling files are in `archive/macos-tiling` and are not active packages.

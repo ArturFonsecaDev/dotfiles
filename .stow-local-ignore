@@ -1,0 +1,20 @@
+# Preserve standard Stow exclusions and keep support files out of HOME.
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+^/AGENTS\.md
+^/archive(/|$)
+^/docs(/|$)
+^/tests(/|$)
