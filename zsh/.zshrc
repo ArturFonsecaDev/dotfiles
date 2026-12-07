@@ -5,7 +5,9 @@
 export EDITOR="nvim"
 export SUDO_EDITOR="$EDITOR"
 
-export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
+if [[ "$OSTYPE" == linux* && -d /opt/nvim-linux-x86_64/bin ]]; then
+    export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
+fi
 
 
 # ─────────────────────────────────────────────
@@ -13,6 +15,7 @@ export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
 # ─────────────────────────────────────────────
 
 alias c="clear"
+alias dev="./dev"
 
 alias gdelb="bash ~/scripts/delete.sh"
 alias gauall="git stash && git add . && git stash pop"
@@ -23,7 +26,7 @@ alias dup="docker compose up -d"
 alias dcdown="docker compose down"
 alias dupb="docker compose up -d --build"
 
-alias kitty-reload='[[ -n "$KITTY_PID" ]] && sudo kill -SIGUSR1 "$KITTY_PID"'
+alias kitty-reload='[[ -n "$KITTY_PID" ]] && kill -SIGUSR1 "$KITTY_PID"'
 
 
 # ─────────────────────────────────────────────
@@ -46,7 +49,8 @@ ptest() {
 # NVM
 # ─────────────────────────────────────────────
 
-export NVM_DIR="${XDG_CONFIG_HOME:-$HOME/.nvm}"
+export NVM_DIR="${XDG_CONFIG_HOME:+$XDG_CONFIG_HOME/nvm}"
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 
 [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
 
